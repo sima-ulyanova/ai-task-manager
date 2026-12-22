@@ -1,3 +1,7 @@
+# AI Task Manager
+
+Веб-приложение для управления задачами. Backend — Node.js и Express, frontend — React, данные хранятся в PostgreSQL.
+
 ## Настройка базы данных
 
 ### Требования
