@@ -58,7 +58,7 @@ cp frontend/.env.example frontend/.env
 - `PGPASSWORD` — пароль пользователя PostgreSQL.
 
 Во `frontend/.env` необходимо указать актуальный адрес запущенного сервера API (`VITE_API_URL`).
-Для CORS backend по умолчанию разрешает frontend с адресов [http://localhost:5173](http://localhost:5173) (режим разработки) и [http://localhost:4173](http://localhost:4173) (предпросмотр сборки). Дополнительные адреса можно перечислить через запятую в `CLIENT_ORIGINS` в `backend/.env`.
+Для CORS backend по умолчанию разрешает frontend с адресов [http://localhost:5173](http://localhost:5173) (режим разработки) и [http://localhost:4173](http://localhost:4173) (предпросмотр сборки).
 
 ## Запуск в режиме разработки
 
@@ -105,4 +105,5 @@ yarn preview
 | `POST` | `/tasks` | title, description | Создать задачу |
 | `PUT` | `/tasks/:id` | `status` (`new` \| `in_progress` \| `done`) | Изменить статус задачи |
 | `DELETE` | `/tasks/:id` || Удалить задачу |
+
 
