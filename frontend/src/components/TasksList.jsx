@@ -8,7 +8,7 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("ru-RU", {
 
 const TaskListHeader = ({ tasks, completedCount }) => (
   <div className="tasks-list__header">
-    <h2 id="tasks-heading">Мои задачи</h2>
+    <h1 id="tasks-heading">Мои задачи</h1>
     <div
       className="tasks-list__progress"
       aria-label={`${completedCount} из ${tasks.length} задач выполнено`}

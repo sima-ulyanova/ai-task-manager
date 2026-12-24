@@ -35,6 +35,11 @@ input,
 select {
   font: inherit;
 }
+button:enabled,
+a[href],
+select:enabled {
+  cursor: pointer;
+}
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -78,6 +83,7 @@ a:focus-visible {
 .header__brand-icon svg {
   width: 20px;
 }
+h1,
 h2,
 h3,
 p {
@@ -87,6 +93,7 @@ p {
   margin-top: 30px;
   padding: 0 0 12px;
 }
+h1,
 h2 {
   margin-top: 5px;
   font:

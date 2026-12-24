@@ -92,7 +92,7 @@ const App = () => {
   }, []);
 
   return (
-    <main className="ai-task-manager">
+    <div className="ai-task-manager">
       <AppHeader
         onCreateTask={() => {
           setCreateError("");
@@ -100,32 +100,34 @@ const App = () => {
         }}
       />
 
-      <section
-        className="ai-task-manager__workspace"
-        aria-labelledby="tasks-heading"
-      >
-        {error && (
-          <div className="ai-task-manager__notice" role="alert">
-            <span>{error}</span>
-            {!tasks.length && (
-              <button
-                className="ai-task-manager__notice-button"
-                type="button"
-                onClick={loadTasks}
-              >
-                Повторить
-              </button>
-            )}
-          </div>
-        )}
+      <main>
+        <section
+          className="ai-task-manager__workspace"
+          aria-labelledby="tasks-heading"
+        >
+          {error && (
+            <div className="ai-task-manager__notice" role="alert">
+              <span>{error}</span>
+              {!tasks.length && (
+                <button
+                  className="ai-task-manager__notice-button"
+                  type="button"
+                  onClick={loadTasks}
+                >
+                  Повторить
+                </button>
+              )}
+            </div>
+          )}
 
-        <TasksList
-          tasks={tasks}
-          loading={loading}
-          onStatusChange={changeStatus}
-          onDelete={setTaskToDelete}
-        />
-      </section>
+          <TasksList
+            tasks={tasks}
+            loading={loading}
+            onStatusChange={changeStatus}
+            onDelete={setTaskToDelete}
+          />
+        </section>
+      </main>
 
       <footer className="ai-task-manager__footer">
         <span>2026</span>
@@ -168,7 +170,7 @@ const App = () => {
           onCancel={() => setTaskToDelete(null)}
         />
       )}
-    </main>
+    </div>
   );
 };
 
