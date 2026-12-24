@@ -1,13 +1,24 @@
 # AI Task Manager
 
-Веб-приложение для управления задачами. Backend — Node.js и Express, frontend — React, данные хранятся в PostgreSQL.
+Веб-приложение для управления задачами.
+Backend — Node.js и Express.
+Frontend — React.
+База данных - PostgreSQL.
+
+## Возможности
+
+- создание и просмотр задач;
+- изменение статуса задачи;
+- удаление задач.
+
+## Требования
+
+- Node.js 20 или новее;
+- Yarn;
+- Установленный и запущенный PostgreSQL (версия 12 и выше);
+- Утилиты `createdb` и `psql` из комплекта PostgreSQL.
 
 ## Настройка базы данных
-
-### Требования
-
-- Установленный и запущенный PostgreSQL (версия 12 и выше)
-- Утилиты `createdb` и `psql` доступны в терминале (идут вместе с PostgreSQL)
 
 Команды выполняются из корня репозитория.
 
@@ -26,3 +37,71 @@ createdb task_manager
 ```bash
 psql -d task_manager -f database/schema.sql
 ```
+
+## Настройка переменных окружения
+
+Создание локальных файлов окружения из примеров:
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+В `backend/.env` необходимо указать актуальные учетные данные PostgreSQL в `DATABASE_URL`.
+- `PORT` — порт, на котором запускается сервер API.
+- `CLIENT_ORIGINS` — разрешенный адрес frontend для CORS.
+- `DATABASE_URL` — полная строка подключения к PostgreSQL. Если задана, используется вместо отдельных параметров PG, описанных ниже.
+- `PGHOST` — адрес сервера PostgreSQL.
+- `PGPORT` — порт PostgreSQL.
+- `PGDATABASE` — имя базы данных.
+- `PGUSER` — пользователь PostgreSQL.
+- `PGPASSWORD` — пароль пользователя PostgreSQL.
+
+Во `frontend/.env` необходимо указать актуальный адрес запущенного сервера API (`VITE_API_URL`).
+Для CORS backend по умолчанию разрешает frontend с адресов `http://localhost:5173` (режим разработки) и `http://localhost:4173` (предпросмотр сборки). Дополнительные адреса можно перечислить через запятую в `CLIENT_ORIGINS` в `backend/.env`.
+
+## Запуск в режиме разработки
+
+Установка зависимостей и запуск сервера:
+
+```bash
+cd backend
+yarn
+yarn dev
+```
+
+Установка зависимостей и запуск фронтенда:
+
+```bash
+cd ../frontend
+yarn
+yarn dev
+```
+
+В браузере необходимо открыть адрес, который Vite покажет в терминале. По умолчанию `http://localhost:5173`.
+
+Можно запустить backend без режима наблюдения за файлами, для этого в папке `backend` выполнить команду:
+
+```bash
+yarn start
+```
+
+## Сборка frontend
+
+Из папки `frontend` необходимо выполнить команды:
+
+```bash
+yarn build
+yarn preview
+```
+
+Вероятно, в backend/.env необходимо будет поменять порт, чтобы не было ошибки CORS.
+
+## Описание API
+
+| Метод | URL | Описание |
+| --- | --- | --- |
+| `GET` | `/tasks` | Получить список задач |
+| `POST` | `/tasks` | Создать задачу с `title` и `description` |
+| `PUT` | `/tasks/:id` | Изменить статус задачи c `status` (`new`, `in_progress`, `done`) |
+| `DELETE` | `/tasks/:id` | Удалить задачу |
