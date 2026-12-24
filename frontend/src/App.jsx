@@ -8,7 +8,7 @@ import { tasksApi } from "./api/tasks.js";
 const App = () => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [busyTaskId, setBusyTaskId] = useState(null);
+  const [isDeleteBusy, setIsDeleteBusy] = useState(false);
   const [taskToDelete, setTaskToDelete] = useState(null);
   const [error, setError] = useState("");
   const [createError, setCreateError] = useState("");
@@ -53,7 +53,6 @@ const App = () => {
   };
 
   const changeStatus = async (id, status) => {
-    setBusyTaskId(id);
     try {
       const updated = await tasksApi.updateStatus(id, status);
       if (!updated?.id) {
@@ -65,8 +64,6 @@ const App = () => {
       setError("");
     } catch (requestError) {
       setError(requestError.message);
-    } finally {
-      setBusyTaskId(null);
     }
   };
 
@@ -74,7 +71,7 @@ const App = () => {
     if (!taskToDelete) return;
 
     const id = taskToDelete.id;
-    setBusyTaskId(id);
+    setIsDeleteBusy(true);
     try {
       await tasksApi.remove(id);
       setTasks((current) => current.filter((task) => task.id !== id));
@@ -83,7 +80,7 @@ const App = () => {
       setError(requestError.message);
     } finally {
       setTaskToDelete(null);
-      setBusyTaskId(null);
+      setIsDeleteBusy(false);
     }
   };
 
@@ -125,7 +122,6 @@ const App = () => {
         <TasksList
           tasks={tasks}
           loading={loading}
-          busyTaskId={busyTaskId}
           onStatusChange={changeStatus}
           onDelete={setTaskToDelete}
         />
@@ -167,7 +163,7 @@ const App = () => {
       {taskToDelete && (
         <DeleteConfirmModal
           task={taskToDelete}
-          busy={busyTaskId === taskToDelete.id}
+          busy={isDeleteBusy}
           onConfirm={confirmDeleteTask}
           onCancel={() => setTaskToDelete(null)}
         />

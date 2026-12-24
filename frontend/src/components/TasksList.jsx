@@ -1,8 +1,4 @@
-const STATUS_LABELS = {
-  new: "Новая",
-  in_progress: "В работе",
-  done: "Выполнена",
-};
+import TaskStatusSelect from "./TaskStatusSelect.jsx";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
@@ -41,7 +37,6 @@ const TaskListHeader = ({ tasks, completedCount }) => (
 const TasksList = ({
   tasks,
   loading,
-  busyTaskId,
   onStatusChange,
   onDelete,
 }) => {
@@ -97,26 +92,10 @@ const TasksList = ({
                   {DATE_FORMATTER.format(new Date(task.created_at))}
                 </td>
                 <td className="tasks-list__item-status">
-                  <label
-                    className={`task-status task-status--${task.status.replace("_", "-")}`}
-                  >
-                    <span className="visually-hidden">
-                      Статус задачи «{task.title}»
-                    </span>
-                    <select
-                      value={task.status}
-                      disabled={busyTaskId === task.id}
-                      onChange={(event) =>
-                        onStatusChange(task.id, event.target.value)
-                      }
-                    >
-                      {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                        <option value={value} key={value}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <TaskStatusSelect
+                    task={task}
+                    onStatusChange={onStatusChange}
+                  />
                 </td>
                 <td className="tasks-list__item-actions">
                   <button
@@ -124,7 +103,6 @@ const TasksList = ({
                     type="button"
                     aria-label={`Удалить задачу «${task.title}»`}
                     title="Удалить задачу"
-                    disabled={busyTaskId === task.id}
                     onClick={() => onDelete(task)}
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
