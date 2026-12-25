@@ -57,7 +57,7 @@ const TasksList = ({
         <TaskListHeader tasks={tasks} completedCount={completedCount} />
         <div className="tasks-list__empty">
           <strong>Пока нет задач</strong>
-          <p>Добавьте первую задачу с помощью формы выше.</p>
+          <p>Добавьте первую задачу</p>
         </div>
       </>
     );
